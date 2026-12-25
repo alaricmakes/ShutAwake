@@ -6,6 +6,8 @@
 
 A small macOS menu bar app that keeps your MacBook awake with the lid closed, and lets it sleep again before it gets too hot or runs low on battery.
 
+For example, when a long AI task is running, you can close the lid and carry your MacBook with you while it keeps working.
+
 ## Features
 
 - **Keep awake when closed.** One switch. The menu bar icon is orange with light in the gap while it is on, and plain while it is off.
@@ -76,6 +78,8 @@ The texts are in `Strings/`, one JSON file per language. Corrections are welcome
 # 中文
 
 LidGlow（中文名：防休眠开关）是一个 macOS 菜单栏小工具：合上盖子也不休眠，并在过热或电量低时自动恢复正常休眠。
+
+比如跑耗时很长的 AI 任务时，可以合上盖子、带着电脑走动，任务继续跑。
 
 ## 功能
 
