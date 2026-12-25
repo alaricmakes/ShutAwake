@@ -3,8 +3,8 @@ set -euo pipefail
 
 # The folder this script is in, so the project can live anywhere.
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP_NAME="LidGlow"
-BUNDLE_ID="io.github.alaricmakes.LidGlow"
+APP_NAME="ShutAwake"
+BUNDLE_ID="io.github.alaricmakes.ShutAwake"
 BUILD_DIR="$PROJECT_DIR/build"
 LOG="$PROJECT_DIR/build.log"
 APP_BUNDLE="$BUILD_DIR/${APP_NAME}.app"
@@ -41,7 +41,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
     <key>CFBundleDisplayName</key>
     <string>${APP_NAME}</string>
     <key>CFBundleExecutable</key>
-    <string>LidGlow</string>
+    <string>ShutAwake</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
@@ -53,9 +53,9 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.7.2</string>
+    <string>1.7.3</string>
     <key>CFBundleVersion</key>
-    <string>21</string>
+    <string>22</string>
     <key>LSHasLocalizedDisplayName</key>
     <true/>
     <key>LSMinimumSystemVersion</key>
@@ -68,16 +68,16 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-# The bundle is LidGlow.app everywhere; Finder shows the Chinese name on Chinese systems.
+# The bundle is ShutAwake.app everywhere; Finder shows the Chinese name on Chinese systems.
 write_app_name() {
   mkdir -p "$APP_BUNDLE/Contents/Resources/$1.lproj"
   printf 'CFBundleDisplayName = "%s";\nCFBundleName = "%s";\n' "$2" "$2" \
     > "$APP_BUNDLE/Contents/Resources/$1.lproj/InfoPlist.strings"
 }
-write_app_name en "LidGlow"
+write_app_name en "ShutAwake"
 write_app_name zh-Hans "防休眠开关"
 write_app_name zh-Hant "防睡眠開關"
-for lang in es ja ko; do write_app_name $lang "LidGlow"; done
+for lang in es ja ko; do write_app_name $lang "ShutAwake"; done
 
 # Interface texts, one JSON file per language. A broken file stops the build.
 mkdir -p "$APP_BUNDLE/Contents/Resources/Strings"
@@ -101,16 +101,16 @@ swiftc -O -parse-as-library \
   -framework IOKit \
   -framework LocalAuthentication \
   -framework UserNotifications \
-  "$PROJECT_DIR/LidGlow.swift" \
+  "$PROJECT_DIR/ShutAwake.swift" \
   "$BUILD_DIR/HardwareBridge.o" \
-  -o "$APP_BUNDLE/Contents/MacOS/LidGlow"
+  -o "$APP_BUNDLE/Contents/MacOS/ShutAwake"
 
 echo "[4/5] Ad-hoc signing app bundle..."
 codesign --force --deep --sign - "$APP_BUNDLE"
 
 echo "[5/5] Installing to /Applications..."
 # Copy and verify first; the installed app is only touched once the new copy is known good.
-STAGING_DIR="$(mktemp -d "${INSTALL_PATH:h}/.LidGlow-install.XXXXXX")"
+STAGING_DIR="$(mktemp -d "${INSTALL_PATH:h}/.ShutAwake-install.XXXXXX")"
 NEW_APP="$STAGING_DIR/new/${APP_NAME}.app"
 OLD_APP="$STAGING_DIR/old/${APP_NAME}.app"
 
@@ -128,9 +128,9 @@ mkdir -p "$STAGING_DIR/new" "$STAGING_DIR/old"
 cp -R "$APP_BUNDLE" "$NEW_APP"
 codesign --verify --strict "$NEW_APP"
 
-pkill -x LidGlow 2>/dev/null || true
+pkill -x ShutAwake 2>/dev/null || true
 for _ in {1..50}; do
-  pgrep -x LidGlow >/dev/null || break
+  pgrep -x ShutAwake >/dev/null || break
   sleep 0.1
 done
 
